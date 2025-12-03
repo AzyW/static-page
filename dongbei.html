@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>东北冰雪之旅 | 2024.12.26 - 2025.1.3</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ice-blue: #a8d8ea;
+            --deep-blue: #1a365d;
+            --aurora-green: #48bb78;
+            --aurora-purple: #9f7aea;
+            --snow-white: #f7fafc;
+            --warm-orange: #ed8936;
+            --frost-pink: #feb2b2;
+            --glacier-cyan: #4fd1c5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #1a365d 0%, #2d3748 50%, #1a202c 100%);
+            min-height: 100vh;
+            color: var(--snow-white);
+            overflow-x: hidden;
+        }
+
+        /* 雪花动画 */
+        .snowflakes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* 极光背景 */
+        .aurora {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(72, 187, 120, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 30%, rgba(159, 122, 234, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(79, 209, 197, 0.1) 0%, transparent 50%);
+            animation: aurora-pulse 8s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes aurora-pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* 标题区域 */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-family: 'ZCOOL KuaiLe', cursive;
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, var(--ice-blue), var(--glacier-cyan), var(--aurora-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            text-shadow: 0 0 40px rgba(168, 216, 234, 0.5);
+        }
+
+        .header .subtitle {
+            font-size: 1.3rem;
+            color: var(--ice-blue);
+            letter-spacing: 3px;
+        }
+
+        .header .date-range {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* 路线概览地图 */
+        .route-map {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 60px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .route-map h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--glacier-cyan);
+        }
+
+        .route-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 30px 0;
+        }
+
+        .city-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .city-node:nth-child(2) { animation-delay: 0.5s; }
+        .city-node:nth-child(3) { animation-delay: 1s; }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .city-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .city-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .city-icon.shanghai { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .city-icon.changbaishan { background: linear-gradient(135deg, #a8d8ea, #4fd1c5); }
+        .city-icon.harbin { background: linear-gradient(135deg, #48bb78, #38a169); }
+        .city-icon.mohe { background: linear-gradient(135deg, #9f7aea, #805ad5); }
+
+        .city-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--snow-white);
+        }
+
+        .city-days {
+            font-size: 0.85rem;
+            color: var(--ice-blue);
+            opacity: 0.8;
+        }
+
+        .route-arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--warm-orange);
+        }
+
+        .route-arrow .transport {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .route-arrow .line {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--glacier-cyan), var(--aurora-purple));
+            position: relative;
+        }
+
+        .route-arrow .line::after {
+            content: '▶';
+            position: absolute;
+            right: -15px;
+            top: -8px;
+            color: var(--aurora-purple);
+        }
+
+        /* 统计卡片 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+        .stat-card:nth-child(4) { animation-delay: 0.4s; }
+        .stat-card:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--glacier-cyan);
+        }
+
+        .stat-card .label {
+            font-size: 0.9rem;
+            color: var(--ice-blue);
+            opacity: 0.8;
+        }
+
+        /* 时间线 */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--glacier-cyan), var(--aurora-purple), var(--aurora-green));
+            border-radius: 2px;
+        }
+
+        .day-card {
+            position: relative;
+            margin-bottom: 40px;
+            animation: fadeInLeft 0.6s ease-out both;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .day-card::before {
+            content: '';
+            position: absolute;
+            left: -33px;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            background: var(--glacier-cyan);
+            border-radius: 50%;
+            border: 4px solid var(--deep-blue);
+            box-shadow: 0 0 20px var(--glacier-cyan);
+        }
+
+        .day-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .day-date {
+            background: linear-gradient(135deg, var(--glacier-cyan), var(--aurora-purple));
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .day-location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--warm-orange);
+            font-size: 1rem;
+        }
+
+        .day-content {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .activity {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .activity:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .activity-icon.flight { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .activity-icon.hotel { background: linear-gradient(135deg, #ed8936, #dd6b20); }
+        .activity-icon.scenic { background: linear-gradient(135deg, #48bb78, #38a169); }
+        .activity-icon.train { background: linear-gradient(135deg, #4299e1, #3182ce); }
+
+        .activity-details {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 5px;
+        }
+
+        .activity-desc {
+            color: var(--ice-blue);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .activity-price {
+            font-weight: 700;
+            color: var(--warm-orange);
+            white-space: nowrap;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .status-booked {
+            background: rgba(72, 187, 120, 0.2);
+            color: var(--aurora-green);
+            border: 1px solid var(--aurora-green);
+        }
+
+        .status-pending {
+            background: rgba(237, 137, 54, 0.2);
+            color: var(--warm-orange);
+            border: 1px solid var(--warm-orange);
+        }
+
+        /* 费用汇总 */
+        .cost-summary {
+            background: linear-gradient(135deg, rgba(79, 209, 197, 0.1), rgba(159, 122, 234, 0.1));
+            border-radius: 24px;
+            padding: 40px;
+            margin-top: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .cost-summary h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--glacier-cyan);
+        }
+
+        .cost-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .cost-item {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+        }
+
+        .cost-item .category {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .cost-item .amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--warm-orange);
+        }
+
+        .cost-item .label {
+            font-size: 0.85rem;
+            color: var(--ice-blue);
+            opacity: 0.8;
+        }
+
+        .total-cost {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .total-cost .amount {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--warm-orange), var(--frost-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .total-cost .note {
+            font-size: 0.9rem;
+            color: var(--ice-blue);
+            opacity: 0.7;
+            margin-top: 10px;
+        }
+
+        /* 底部 */
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            color: var(--ice-blue);
+            opacity: 0.6;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+
+            .route-visual {
+                flex-direction: column;
+            }
+
+            .route-arrow .line {
+                width: 3px;
+                height: 40px;
+            }
+
+            .route-arrow .line::after {
+                content: '▼';
+                right: -8px;
+                top: auto;
+                bottom: -15px;
+            }
+
+            .timeline {
+                padding-left: 30px;
+            }
+
+            .day-card::before {
+                left: -23px;
+                width: 16px;
+                height: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 雪花效果 -->
+    <div class="snowflakes" id="snowflakes"></div>
+    
+    <!-- 极光背景 -->
+    <div class="aurora"></div>
+
+    <div class="container">
+        <!-- 标题 -->
+        <header class="header">
+            <h1>❄️ 东北冰雪之旅 ❄️</h1>
+            <p class="subtitle">长白山 · 哈尔滨 · 漠河</p>
+            <div class="date-range">
+                📅 2024.12.26 - 2025.1.3 | 共 9 天 8 晚
+            </div>
+        </header>
+
+        <!-- 路线概览 -->
+        <section class="route-map">
+            <h2>🗺️ 旅行路线</h2>
+            <div class="route-visual">
+                <div class="city-node">
+                    <div class="city-icon shanghai">🏙️</div>
+                    <span class="city-name">上海</span>
+                    <span class="city-days">出发/返回</span>
+                </div>
+                
+                <div class="route-arrow">
+                    <span class="transport">✈️</span>
+                    <div class="line"></div>
+                </div>
+                
+                <div class="city-node">
+                    <div class="city-icon changbaishan">🏔️</div>
+                    <span class="city-name">长白山</span>
+                    <span class="city-days">3天2晚</span>
+                </div>
+                
+                <div class="route-arrow">
+                    <span class="transport">🚄</span>
+                    <div class="line"></div>
+                </div>
+                
+                <div class="city-node">
+                    <div class="city-icon harbin">⛪</div>
+                    <span class="city-name">哈尔滨</span>
+                    <span class="city-days">2天2晚</span>
+                </div>
+                
+                <div class="route-arrow">
+                    <span class="transport">✈️</span>
+                    <div class="line"></div>
+                </div>
+                
+                <div class="city-node">
+                    <div class="city-icon mohe">🌌</div>
+                    <span class="city-name">漠河</span>
+                    <span class="city-days">2天2晚</span>
+                </div>
+                
+                <div class="route-arrow">
+                    <span class="transport">🚄</span>
+                    <div class="line"></div>
+                </div>
+                
+                <div class="city-node">
+                    <div class="city-icon harbin">⛪</div>
+                    <span class="city-name">哈尔滨</span>
+                    <span class="city-days">返程中转</span>
+                </div>
+                
+                <div class="route-arrow">
+                    <span class="transport">✈️</span>
+                    <div class="line"></div>
+                </div>
+                
+                <div class="city-node">
+                    <div class="city-icon shanghai">🏙️</div>
+                    <span class="city-name">上海</span>
+                    <span class="city-days">到达</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 统计卡片 -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="icon">📅</div>
+                <div class="value">9天</div>
+                <div class="label">旅行天数</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">🏨</div>
+                <div class="value">8晚</div>
+                <div class="label">住宿夜数</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">🌆</div>
+                <div class="value">4城</div>
+                <div class="label">途经城市</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">✈️</div>
+                <div class="value">3程</div>
+                <div class="label">航班数量</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">🚄</div>
+                <div class="value">2程</div>
+                <div class="label">火车车次</div>
+            </div>
+        </section>
+
+        <!-- 详细行程时间线 -->
+        <section class="timeline">
+            <!-- Day 1: 12/26 -->
+            <div class="day-card" style="animation-delay: 0.1s;">
+                <div class="day-header">
+                    <span class="day-date">12/26 周四</span>
+                    <span class="day-location">📍 上海 → 长白山</span>
+                </div>
+                <div class="day-content">
+                    <div class="activity">
+                        <div class="activity-icon flight">✈️</div>
+                        <div class="activity-details">
+                            <div class="activity-title">
+                                上海飞长白山
+                                <span class="status-badge status-booked">已订</span>
+                            </div>
+                            <div class="activity-desc">18:55 出发，过夜航班</div>
+                        </div>
+                        <div class="activity-price">¥1,110</div>
+                    </div>
+                    <div class="activity">
+                        <div class="activity-icon hotel">🏨</div>
+                        <div class="activity-details">
+                            <div class="activity-title">
+                                机场附近酒店
+                                <span class="status-badge status-pending">待订</span>
+                            </div>
+                            <div class="activity-desc">落地后入住休息</div>
+                        </div>
+                        <div class="activity-price">¥400</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 2: 12/27 -->
+            <div class="day-card" style="animation-delay: 0.2s;">
+                <div class="day-header">
+                    <span class="day-date">12/27 周五</span>
+                    <span class="day-location">📍 长白山</span>
+                </div>
+                <div class="day-content">
+                    <div class="activity">
+                        <div class="activity-icon scenic">🏔️</div>
+                        <div class="activity-details">
+                            <div class="activity-title">
+                                西坡游玩
+                                <span class="status-badge status-pending">待订</span>
+                            </div>
+                            <div class="activity-desc">雾凇漂流，欣赏冰雪奇观</div>
+                        </div>
+                        <div class="activity-price">待定</div>
+                    </div>
+                    <div class="activity">
+                        <div class="activity-icon hotel">🏨</div>
+                        <div class="activity-details">
+                            <div class="activity-title">
+                                蓝景酒店
+                                <span class="status-badge status-booked">已订</span>
+                            </div>
+                            <div class="activity-desc">滑雪 + 泡温泉，享受度假时光</div>
+                        </div>
+                        <div class="activity-price">¥2,580</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 3: 12/28 -->
+            <div class="day-card" style="animation-delay: 0.3s;">
+                <div class="day-header">
+                    <span class="day-date">12/28 周六</span>
+                    <span class="day-location">📍 长白山</span>
+                </div>
+                <div class="day-content">
+                    <div class="activity">
+                        <div class="activity-icon scenic">🗻</div>
+                        <div class="activity-details">
+                            <div class="activity-title">
+                                北坡游玩
+                                <span class="status-badge status-pending">待订</span>
+                            </div>
+                            <div class="activity-desc">天池、瀑布、温泉等景点</div>
+                        </div>
+                        <div class="activity-price">待定</div>
+                    </div>
+                    <div class="activity">
+                        <div class="activity-icon hotel">🏨</div>
+                        <div class="activity-details">
+                            <div class="activity-title">
+                                蓝景酒店
+                                <span class="status-badge status-booked">已订</span>
+                            </div>
+                            <div class="activity-desc">继续享受酒店设施</div>
+                        </div>
+                        <div class="activity-price">¥2,580</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 4: 12/29 -->
+            <div class="day-card" style="animation-delay: 0.4s;">
+                <div class="day-header">
+                    <span class="day-date">12/29 周日</span>
+                    <span class="day-location">📍 长白山 → 哈尔滨</span>
+                </div>
+                <div class="day-content">
+                    <div class="activity">
+                        <div class="activity-icon scenic">🏔️</div>
+                        <div class="activity-details">
+                            <div class="activity-title">
+                                北坡游玩（上午）
+                                <span class="status-badge status-pending">待订</span>
+                            </div>
+                            <div class="activity-desc">继续游览天池及周边景点</div>
+                        </div>
+                        <div class="activity-price">待定</div>
+                    </div>
+                    <div class="activity">
+                        <div class="activity-icon train">🚄</div>
+                        <div class="activity-details">
+                            <div class="activity-title">
+                                动车前往哈尔滨西站
+                                <span class="status-badge status-pending">待订·预约抢票</span>
+                            </div>
+                            <div class="activity-desc">14:47 - 19:06，约4小时20分</div>
+                        </div>
+                        <div class="activity-price">¥306</div>
+                    </div>
+                    <div class="activity">
+                        <div class="activity-icon scenic">🌃</div>
+                        <div class="activity-details">
+                            <div class="activity-title">中央大街游玩</div>
+                            <div class="activity-desc">夜游百年老街，感受哈尔滨风情</div>
+                        </div>
+                        <div class="activity-price">-</div>
+                    </div>
+                    <div class="activity">
+                        <div class="activity-icon hotel">🏨</div>
+                        <div class="activity-details">
+                            <div class="activity-title">
+                                丽枫酒店（中央大街）
+                                <span class="status-badge status-booked">已订</span>
+                            </div>
+                            <div class="activity-desc">位置优越，出行方便</div>
+                        </div>
+                        <div class="activity-price">¥667</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 5: 12/30 -->
+            <div class="day-card" style="animation-delay: 0.5s;">
+                <div class="day-header">
+                    <span class="day-date">12/30 周一</span>
+                    <span class="day-location">📍 哈尔滨</span>
+                </div>
+                <div class="day-content">
+                    <div class="activity">
+                        <div class="activity-icon scenic">🌅</div>
+                        <div class="activity-details">
+                            <div class="activity-title">早市游玩</div>
+                            <div class="activity-desc">体验东北早市文化，品尝地道美食</div>
+                        </div>
+                        <div class="activity-price">-</div>
+                    </div>
+                    <div class="activity">
+                        <div class="activity-icon scenic">🏰</div>
+                        <div class="activity-details">
+                            <div class="activity-title">
+                                哈尔滨市区游玩 + 冰雪大世界
+                                <span class="status-badge status-pending">待订</span>
+                            </div>
+                            <div class="activity-desc">圣索菲亚大教堂、冰雪大世界等</div>
+                        </div>
+                        <div class="activity-price">待定</div>
+                    </div>
+                    <div class="activity">
+                        <div class="activity-icon hotel">🏨</div>
+                        <div class="activity-details">
+                            <div class="activity-title">
+                                丽枫酒店（中央大街）
+                                <span class="status-badge status-booked">已订</span>
+                            </div>
+                            <div class="activity-desc">继续入住</div>
+                        </div>
+                        <div class="activity-price">¥667</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 6: 12/31 -->
+            <div class="day-card" style="animation-delay: 0.6s;">
+                <div class="day-header">
+                    <span class="day-date">12/31 周二</span>
+                    <span class="day-location">📍 哈尔滨 → 漠河</span>
+                </div>
+                <div class="day-content">
+                    <div class="activity">
+                        <div class="activity-icon scenic">🌅</div>
+                        <div class="activity-details">
+                            <div class="activity-title">早市游玩</div>
+                            <div class="activity-desc">再次感受早市氛围</div>
+                        </div>
+                        <div class="activity-price">-</div>
+                    </div>
+                    <div class="activity">
+                        <div class="activity-icon flight">✈️</div>
+                        <div class="activity-details">
+                            <div class="activity-title">
+                                飞机前往漠河
+                                <span class="status-badge status-pending">待订</span>
+                            </div>
+                            <div class="activity-desc">14:15 - 16:10，直达约2小时</div>
+                        </div>
+                        <div class="activity-price">¥1,500</div>
+                    </div>
+                    <div class="activity">
+                        <div class="activity-icon hotel">🏨</div>
+                        <div class="activity-details">
+                            <div class="activity-title">
+                                漠河住宿
+                                <span class="status-badge status-pending">待订</span>
+                            </div>
+                            <div class="activity-desc">跨年夜，迎接新年</div>
+                        </div>
+                        <div class="activity-price">¥500</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 7: 1/1 -->
+            <div class="day-card" style="animation-delay: 0.7s;">
+                <div class="day-header">
+                    <span class="day-date">1/1 周三</span>
+                    <span class="day-location">📍 漠河</span>
+                </div>
+                <div class="day-content">
+                    <div class="activity">
+                        <div class="activity-icon scenic">🌌</div>
+                        <div class="activity-details">
+                            <div class="activity-title">漠河游玩</div>
+                            <div class="activity-desc">新年第一天，探索中国最北端</div>
+                        </div>
+                        <div class="activity-price">待定</div>
+                    </div>
+                    <div class="activity">
+                        <div class="activity-icon hotel">🏨</div>
+                        <div class="activity-details">
+                            <div class="activity-title">
+                                漠河住宿
+                                <span class="status-badge status-pending">待订</span>
+                            </div>
+                            <div class="activity-desc">继续住宿</div>
+                        </div>
+                        <div class="activity-price">¥500</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 8: 1/2 -->
+            <div class="day-card" style="animation-delay: 0.8s;">
+                <div class="day-header">
+                    <span class="day-date">1/2 周四</span>
+                    <span class="day-location">📍 漠河 → 哈尔滨</span>
+                </div>
+                <div class="day-content">
+                    <div class="activity">
+                        <div class="activity-icon scenic">🌲</div>
+                        <div class="activity-details">
+                            <div class="activity-title">漠河上午游玩</div>
+                            <div class="activity-desc">最后游览漠河风光</div>
+                        </div>
+                        <div class="activity-price">-</div>
+                    </div>
+                    <div class="activity">
+                        <div class="activity-icon train">🚂</div>
+                        <div class="activity-details">
+                            <div class="activity-title">
+                                火车前往哈尔滨
+                                <span class="status-badge status-pending">待订·预约抢票</span>
+                            </div>
+                            <div class="activity-desc">16:05 出发，次日早上到达</div>
+                        </div>
+                        <div class="activity-price">¥148.5</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 9: 1/3 -->
+            <div class="day-card" style="animation-delay: 0.9s;">
+                <div class="day-header">
+                    <span class="day-date">1/3 周五</span>
+                    <span class="day-location">📍 哈尔滨 → 上海</span>
+                </div>
+                <div class="day-content">
+                    <div class="activity">
+                        <div class="activity-icon train">🚄</div>
+                        <div class="activity-details">
+                            <div class="activity-title">火车到达哈尔滨</div>
+                            <div class="activity-desc">早上10点多到达</div>
+                        </div>
+                        <div class="activity-price">-</div>
+                    </div>
+                    <div class="activity">
+                        <div class="activity-icon scenic">🏙️</div>
+                        <div class="activity-details">
+                            <div class="activity-title">哈尔滨最后游玩</div>
+                            <div class="activity-desc">补充游览，购买伴手礼</div>
+                        </div>
+                        <div class="activity-price">-</div>
+                    </div>
+                    <div class="activity">
+                        <div class="activity-icon flight">✈️</div>
+                        <div class="activity-details">
+                            <div class="activity-title">
+                                飞机返回上海
+                                <span class="status-badge status-pending">待订</span>
+                            </div>
+                            <div class="activity-desc">16:50 出发，结束美好旅程</div>
+                        </div>
+                        <div class="activity-price">¥1,920</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 费用汇总 -->
+        <section class="cost-summary">
+            <h2>💰 费用预算</h2>
+            <div class="cost-grid">
+                <div class="cost-item">
+                    <div class="category">✈️</div>
+                    <div class="amount">¥4,530</div>
+                    <div class="label">机票费用</div>
+                </div>
+                <div class="cost-item">
+                    <div class="category">🚄</div>
+                    <div class="amount">¥454.5</div>
+                    <div class="label">火车费用</div>
+                </div>
+                <div class="cost-item">
+                    <div class="category">🏨</div>
+                    <div class="amount">¥8,894</div>
+                    <div class="label">住宿费用</div>
+                </div>
+                <div class="cost-item">
+                    <div class="category">🎫</div>
+                    <div class="amount">待定</div>
+                    <div class="label">门票费用</div>
+                </div>
+            </div>
+            <div class="total-cost">
+                <div class="label">已确定费用合计</div>
+                <div class="amount">¥13,878.5</div>
+                <div class="note">* 不含景点门票、餐饮、购物等费用</div>
+            </div>
+        </section>
+
+        <!-- 预订状态图例 -->
+        <section class="legend" style="margin-top: 40px; text-align: center;">
+            <span class="status-badge status-booked" style="margin-right: 20px;">已订</span>
+            <span class="status-badge status-pending">待订</span>
+        </section>
+
+        <footer class="footer">
+            <p>🎿 祝旅途愉快，玩得开心！❄️</p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">东北冰雪之旅 2024-2025</p>
+        </footer>
+    </div>
+
+    <script>
+        // 创建雪花效果
+        function createSnowflakes() {
+            const container = document.getElementById('snowflakes');
+            const snowflakeChars = ['❄', '❅', '❆', '✻', '✼'];
+            
+            for (let i = 0; i < 50; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.textContent = snowflakeChars[Math.floor(Math.random() * snowflakeChars.length)];
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                snowflake.style.animationDelay = Math.random() * 5 + 's';
+                snowflake.style.fontSize = (Math.random() * 10 + 8) + 'px';
+                snowflake.style.opacity = Math.random() * 0.7 + 0.3;
+                container.appendChild(snowflake);
+            }
+        }
+
+        // 添加滚动动画
+        function handleScrollAnimation() {
+            const cards = document.querySelectorAll('.day-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateX(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            cards.forEach(card => observer.observe(card));
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            createSnowflakes();
+            handleScrollAnimation();
+        });
+    </script>
+</body>
+</html>
+
